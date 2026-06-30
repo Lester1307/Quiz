@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cinemax Challenge</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+h1{
+color:#ff3b3b;
+margin-top:20px;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff3b3b;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+#question{
+font-size:24px;
+margin:30px;
+}
+
+.answer{
+display:block;
+width:250px;
+margin:10px auto;
+padding:15px;
+background:#222;
+border-radius:10px;
+cursor:pointer;
+}
+
+.answer:hover{
+background:#444;
+}
+
+#score{
+font-size:20px;
+margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎬 Cinemax Challenge</h1>
+
+<div id="score">
+Score: <span id="points">0</span>
+</div>
+
+<div id="question"></div>
+
+<div id="answers"></div>
+
+<script>
+
+const quiz=[
+
+{
+q:"Who played Iron Man?",
+a:["Robert Downey Jr.","Chris Evans","Tom Holland","Ryan Reynolds"],
+c:0
+},
+
+{
+q:"Avatar was directed by?",
+a:["James Cameron","Christopher Nolan","Steven Spielberg","Russo Brothers"],
+c:0
+},
+
+{
+q:"Which movie won Best Picture in 2024 Oscars?",
+a:["Oppenheimer","Barbie","Poor Things","Killers of the Flower Moon"],
+c:0
+},
+
+{
+q:"Which franchise has Hogwarts?",
+a:["Harry Potter","Lord of the Rings","Marvel","Star Wars"],
+c:0
+}
+
+];
+
+let score=0;
+let current=0;
+
+function loadQuestion(){
+
+if(current>=quiz.length){
+
+document.body.innerHTML=
+"<h1>Game Over</h1><h2>Your Score: "+score+"</h2><button onclick='location.reload()'>Play Again</button>";
+
+return;
+
+}
+
+document.getElementById("question").innerHTML=quiz[current].q;
+
+let html="";
+
+quiz[current].a.forEach((ans,index)=>{
+
+html+="<div class='answer' onclick='check("+index+")'>"+ans+"</div>";
+
+});
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+function check(index){
+
+if(index===quiz[current].c){
+
+score++;
+
+document.getElementById("points").innerHTML=score;
+
+}
+
+current++;
+
+loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
